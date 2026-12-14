@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Precificação para Assistência Técnica</title>
+<meta name="theme-color" content="#0b6bcb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Precificação">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#5f6b7a;--bd:#dde1e6;--ac:#0b6bcb;--ok:#13824b;--bad:#c62828;--warn:#b26a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--card:#1d2126;--tx:#e8ebee;--mut:#9aa5b1;--bd:#2f353c;--ac:#5aa8ff;--ok:#4cc987;--bad:#ff6b6b;--warn:#f0b04a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171a;--card:#1d2126;--tx:#e8ebee;--mut:#9aa5b1;--bd:#2f353c;--ac:#5aa8ff;--ok:#4cc987;--bad:#ff6b6b;--warn:#f0b04a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 12px}h2{font-size:15px;margin:0 0 10px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+.r{display:flex;gap:8px}.r>*{flex:1}
+.seg{display:flex;gap:6px;margin-bottom:6px}
+.seg button{flex:1;padding:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:6px;font:inherit;cursor:pointer}
+.seg button.on{border-color:var(--ac);color:var(--ac);font-weight:600}
+.big{font-size:30px;font-weight:700;margin:2px 0}
+.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.row:last-child{border:0}.row span:first-child{color:var(--mut)}
+.row.t{font-weight:700}.row.t span:first-child{color:var(--tx)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.msg{margin-top:10px;padding:9px;border-radius:6px;background:var(--bg);font-size:14px}
+.ov{overflow-x:auto}
+.fx{display:flex;gap:6px;margin-bottom:6px}.fx input:first-child{flex:2}
+.fx button{width:36px;border:1px solid var(--bd);background:var(--bg);color:var(--bad);border-radius:6px;cursor:pointer}
+.add{padding:8px;border:1px dashed var(--bd);background:none;color:var(--ac);border-radius:6px;cursor:pointer;width:100%;font:inherit}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:5px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}td input,td select{min-width:70px;padding:5px}td input[data-f="0"]{min-width:110px}td button{border:0;background:none;color:var(--bad);cursor:pointer;font-size:16px}
+.tabs button{font-size:13px;padding:10px 4px}
+.fx input{min-width:0}.fx input[data-f="1"]{flex:1}.fx input[data-f="2"]{flex:2}
+input,select{font-size:16px;min-height:44px}td input,td select{min-height:38px}
+textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:12px monospace;font-size:16px}
+.w{padding-bottom:96px}
+.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);z-index:5}
+.tabs button{border:0;background:none;color:var(--mut);padding:10px 2px;font-size:12px;border-radius:8px}
+.tabs button.on{background:none;color:var(--ac);font-weight:700;box-shadow:inset 0 2px 0 var(--ac)}
+.big{font-size:38px}
+@media(max-width:720px){#cat table,#cat tbody,#cat tr,#cat td{display:block;width:100%}#cat tr:first-child{display:none}#cat tr{border:1px solid var(--bd);border-radius:8px;margin-bottom:10px;padding:6px}#cat td{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;white-space:normal}#cat td::before{content:attr(data-l);color:var(--mut);font-size:12px;min-width:92px}#cat td input,#cat td select{flex:1}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Precificação para assistência técnica</h1>
+<div class="tabs"><button id="t5" class="on">Balcão</button><button id="t1">Calculadora</button><button id="t3">Catálogo</button><button id="t4">Resultado</button><button id="t2">Ajustes</button></div>
+<div id="v5"><div class="c"><h2>Orçamento rápido</h2>
+  <label>Serviço</label><select id="bs"></select>
+  <label>Custo da peça hoje (R$)</label><input id="bp2" type="number" step="0.01" inputmode="decimal">
+  <div class="r"><div><label>Pagamento</label><select id="bf"></select></div><div><label>Margem (%)</label><input id="bm2" type="number" step="0.5" inputmode="decimal"></div></div>
+  <div style="margin-top:14px;color:var(--mut);font-size:13px">Preço para o cliente</div><div class="big" id="bpr">—</div><div id="bdet"></div>
+  <div class="hint">Os serviços vêm do Catálogo. Altere o custo da peça aqui se o fornecedor mudou o preço.</div></div></div>
+<div id="v1" class="g">
+  <div class="c">
+    <h2>Reparo</h2>
+    <label>Descrição (opcional)</label><input id="nome" placeholder="Ex.: Troca de tela iPhone 11">
+    <label>Custo da peça já com frete do fornecedor (R$)</label><input id="peca" type="number" step="0.01" value="180">
+    <label>Tempo de bancada do reparo (min)</label><input id="tmin" type="number" value="60">
+    <label>Delivery (coleta e entrega)</label><select id="dsc"><option value="1">1 · Cobro à parte do cliente</option><option value="2">2 · Embutido no preço do serviço</option><option value="3">3 · Não cobro, eu pago</option></select>
+    <label>Custo do delivery / motoboy (R$)</label><input id="frete" type="number" step="0.01" value="25">
+    <div id="bd1"><label>Valor cobrado do cliente pelo delivery (R$)</label><input id="dcob" type="number" step="0.01" value="30"></div>
+    <label>Forma de pagamento do cliente</label><select id="forma"></select>
+    <h2 style="margin-top:14px">O que você quer definir?</h2>
+    <div class="seg"><button id="m1" class="on">Margem desejada</button><button id="m2">Preço que cobro</button></div>
+    <div id="bm"><label>Margem de lucro líquido desejada (%)</label><input id="marg" type="number" step="0.5" value="15"></div>
+    <div id="bp" hidden><label>Preço cobrado do cliente (R$)</label><input id="preco" type="number" step="0.01" value="430"></div>
+  </div>
+  <div class="c">
+    <h2>Resultado</h2>
+    <div id="lbl" style="color:var(--mut);font-size:13px"></div>
+    <div class="big" id="pf">R$ 0,00</div>
+    <div id="det"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+<div id="v2" class="g" hidden>
+  <div class="c">
+    <h2>Negócio</h2>
+    <label>Reparos por mês (média dos últimos 6 meses)</label><input id="rep" type="number" value="70">
+    <label>Ratear o custo fixo por</label><select id="rat"><option value="t">Tempo de bancada (recomendado)</option><option value="i">Igual para todo reparo (método do guia)</option></select>
+    <div class="r"><div><label>Técnicos</label><input id="tec" type="number" value="1"></div><div><label>Horas/semana</label><input id="hsem" type="number" value="44"></div></div>
+    <div class="r"><div><label>Semanas/mês</label><input id="sem" type="number" step="0.1" value="4.5"></div><div><label>Produtividade (%)</label><input id="prod" type="number" value="65"></div></div>
+    <div class="r"><div><label>Avaria de peça (%)</label><input id="avr" type="number" step="0.5" value="0"></div><div><label>Arredondar preço</label><select id="arr"><option value="0">Não</option><option value="1">Terminar em ,90</option></select></div></div>
+    <div class="hint">Com rateio por tempo, cada reparo paga o custo fixo conforme as horas que ocupa a bancada: película paga pouco, troca de tela paga mais.</div>
+    <label>Regime</label><select id="reg"><option value="m">MEI (imposto fixo na guia mensal)</option><option value="s">Simples Nacional / outro</option></select>
+    <div class="r"><div><label>Imposto (%, se não for MEI)</label><input id="imp" type="number" step="0.1" value="6"></div><div><label>Taxa média de cartão (%)</label><input id="cart" type="number" step="0.1" value="5"></div></div>
+    <div class="r"><div><label>Tráfego pago (% do faturamento)</label><input id="mkt" type="number" step="0.1" value="5"></div><div><label>Comissão de vendas (%)</label><input id="cv" type="number" step="0.1" value="0"></div></div>
+    <div class="hint">MEI: imposto fixo, use 0. Tráfego pago = investimento mensal ÷ faturamento mensal. A taxa média vale para o Catálogo e o Resultado do mês.</div>
+    <h2 style="margin-top:14px">Taxas por forma de pagamento (%)</h2><div id="pg"></div><button class="add" id="addg">+ Adicionar forma</button><div class="hint">Usadas na Calculadora. Confira com a sua maquininha.</div>
+    <h2 style="margin-top:14px">Gastos mensais rateados por reparo</h2>
+    <div id="pl"></div><button class="add" id="addp">+ Adicionar gasto</button>
+    <div class="row t" style="margin-top:8px"><span>Total/mês</span><span id="ptot"></span></div>
+    <div class="hint">Cada gasto é dividido pelos reparos do mês. Use o nome e a observação para saber para onde o dinheiro vai.</div>
+  </div>
+  <div class="c">
+    <h2>Custos fixos mensais</h2>
+    <div id="fxl"></div>
+    <button class="add" id="addf">+ Adicionar custo fixo</button>
+    <div class="row t" style="margin-top:10px"><span>Total fixo/mês</span><span id="ftot"></span></div>
+    <div class="row"><span>Custo fixo médio por reparo</span><span id="fpr"></span></div>
+    <div class="row"><span>Custo fixo por hora de bancada</span><span id="fh"></span></div>
+    <div class="hint">Os dados ficam salvos neste navegador.</div>
+  </div>
+  <div class="c"><h2>Perfil: assistência com uma pessoa</h2><button class="add" id="solo">Aplicar perfil</button><div class="hint" id="solom">Remove funcionário e comissões, deixa técnicos = 1, produtividade 65%, regime MEI com DAS de R$ 87,05 e pró-labore de R$ 3.600 (ajuste depois). Substitui seus custos fixos e gastos rateados atuais.</div></div>
+  <div class="c"><h2>Backup dos dados</h2><button class="add" id="bkx">Gerar código de backup</button><textarea id="bkt" rows="5" placeholder="O código aparece aqui. Para restaurar, cole um código e toque em Restaurar." style="margin-top:8px"></textarea><div class="r" style="margin-top:8px"><button class="add" id="bkc">Copiar</button><button class="add" id="bki">Restaurar</button></div><div class="hint" id="bkm">Use o backup para levar seus dados do computador para o celular, ou para não perdê-los se limpar o navegador.</div></div>
+</div>
+<div id="v3" hidden><div class="c"><h2>Catálogo de serviços</h2><div class="ov" id="cat"></div><button class="add" id="addc">+ Adicionar serviço</button><div class="hint">Valores iniciais são exemplos do guia: ajuste peça, quantidade e preço à sua realidade. O custo por reparo usa as Configurações. O preço sugerido considera a margem alvo de cada linha.</div></div></div>
+<div id="v4" hidden><div class="g"><div class="c"><h2>DRE do mês (a partir do catálogo)</h2><div id="dre"></div></div><div class="c"><h2>Mix de serviços</h2><div class="ov" id="mix"></div><div class="msg" id="mixm"></div></div><div class="c"><h2>Simulador de reajuste</h2><div class="r"><div><label>Reajuste de preço (%)</label><input id="srp" type="number" step="0.5" value="10"></div><div><label>Variação de volume (%)</label><input id="srv" type="number" step="1" value="0"></div></div><div id="sim" style="margin-top:8px"></div></div><div class="c"><h2>Limite do MEI</h2><label>Limite de faturamento por ano (R$)</label><input id="lim" type="number" value="81000"><div id="meil" style="margin-top:8px"></div></div></div></div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var brl=function(v){return isFinite(v)?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'—'};
+var pct=function(v){return isFinite(v)?(v*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2})+'%':'—'};
+var DEF={fixos:[["Aluguel",1500],["Água",100],["Luz",300],["Internet",150],["Sistemas",200],["Contador",200],["Material de escritório",150],["DAS-MEI (guia mensal)",87.05],["Pró-labore (meu salário)",3600]]};
+var ids=['rep','imp','cart','mkt','cv','nome','peca','frete','marg','preco','dsc','dcob','srp','srv','lim','reg','rat','tec','hsem','sem','prod','avr','arr','tmin'];
+var mode=1,fixos=DEF.fixos.map(function(x){return x.slice()}),fsel=null;
+var pools=[["Insumos (elástico, álcool, pasta de solda, cola)",150,""],["Garantias (prejuízo médio)",300,""],["Embalagens e brindes",200,""]];
+var pay=[["PIX / dinheiro",0],["Débito",0.85],["Crédito à vista",3.15],["Crédito 2x",5.39],["Crédito 3x",6.12],["Crédito 8x",9.69],["Crédito 12x",12.4]];
+var cat=[["Película","Alta",4,60,40,15,10],["Limpeza","Alta",5,40,80,15,30],["Backup","Alta",0,20,100,15,30],["Bateria","Média",50,25,180,15,40],["Conector","Média",40,15,220,15,60],["Tela","Baixa",180,30,420,15,60]];
+function save(){try{var o={fixos:fixos,mode:mode,cat:cat,pools:pools,pay:pay,forma:$('forma')?$('forma').value:null};ids.forEach(function(i){o[i]=$(i).value});localStorage.setItem('prec_v1',JSON.stringify(o))}catch(e){}}
+function load(){try{var s=localStorage.getItem('prec_v1');if(!s)return;var o=JSON.parse(s);if(o.fixos)fixos=o.fixos;if(o.cat)cat=o.cat;if(o.pools)pools=o.pools;if(o.pay)pay=o.pay;fsel=o.forma;if(o.mode)mode=o.mode;ids.forEach(function(i){if(o[i]!=null)$(i).value=o[i]})}catch(e){}}
+var n=function(i){return parseFloat($(i).value)||0};
+function tx(f){return(f==='m'||!pay[f]?n('cart'):(parseFloat(pay[f][1])||0))/100}
+function renderBal(){var s=$('bs'),v=s.value,h='';cat.forEach(function(r,k){h+='<option value="'+k+'">'+esc(r[0])+'</option>'});s.innerHTML=h;s.value=cat[v]?v:'0';fillBal()}
+function fillBal(){var r=cat[$('bs').value];if(!r)return calcBal();$('bp2').value=r[2];$('bm2').value=r[5];calcBal()}
+function calcBal(){var r=cat[$('bs').value];if(!r){$('bpr').textContent='—';$('bdet').innerHTML='<div class="hint">Cadastre serviços no Catálogo.</div>';return}
+var b=base(),Tb=(ni()+n('mkt')+n('cv'))/100,fx=b.rat?b.fh*(r[6]==null?30:r[6])/60:b.fpr,R=n('bp2')*(1+n('avr')/100)+b.pool,m=n('bm2')/100,t=tx($('bf').value),d=1-Tb-t-m,P=rnd(d>0?(R+fx)/d:NaN),luc=P*(1-Tb-t)-R-fx,be=(R+fx)/(1-Tb-t);
+var h='<div class="row"><span>Lucro estimado</span><span class="'+(luc<0?'bad':'ok')+'">'+brl(luc)+' ('+pct(luc/P)+')</span></div><div class="row t"><span>Nunca cobrar menos que</span><span>'+brl(be)+'</span></div><div class="hint" style="margin-top:10px">Preço por forma de pagamento</div>';
+pay.forEach(function(p){var t2=(parseFloat(p[1])||0)/100,d2=1-Tb-t2-m;h+='<div class="row"><span>'+p[0]+'</span><span>'+brl(rnd(d2>0?(R+fx)/d2:NaN))+'</span></div>'});
+$('bpr').textContent=brl(P);$('bdet').innerHTML=h}
+function ni(){return $('reg').value==='m'?0:n('imp')}
+function rnd(p){return $('arr').value==='1'&&isFinite(p)?Math.ceil(p+0.1)-0.1:p}
+function sm(a){return a.reduce(function(s,x){return s+(parseFloat(x[1])||0)},0)}
+function rl(el,arr,note){var h='';arr.forEach(function(f,k){h+='<div class="fx"><input value="'+esc(f[0])+'" data-k="'+k+'" data-f="0" placeholder="Nome do custo"><input type="number" step="0.01" value="'+f[1]+'" data-k="'+k+'" data-f="1">'+(note?'<input placeholder="Observação (opcional)" value="'+esc(f[2]||'')+'" data-k="'+k+'" data-f="2">':'')+'<button data-d="'+k+'" title="Remover">×</button></div>'});$(el).innerHTML=h}
+function renderFix(){rl('fxl',fixos,1)}
+function renderPool(){rl('pl',pools,1)}
+function renderForma(){var s=$('forma'),v=s.value||fsel||'m',h='<option value="m">Taxa média (Configurações)</option>';pay.forEach(function(p,i){h+='<option value="'+i+'">'+esc(p[0])+' · '+p[1]+'%</option>'});s.innerHTML=h;s.value=v;if(s.selectedIndex<0)s.value='m';var b2=$('bf'),v2=b2.value||'m';b2.innerHTML=h;b2.value=v2;if(b2.selectedIndex<0)b2.value='m'}
+function renderPay(){rl('pg',pay,0);renderForma()}
+function wl(el,get,rr,after){$(el).addEventListener('input',function(e){var k=e.target.dataset.k;if(k==null)return;var f=+e.target.dataset.f;get()[k][f]=f===1?(parseFloat(e.target.value)||0):e.target.value;if(after)after();calc()});$(el).addEventListener('click',function(e){var d=e.target.dataset.d;if(d==null)return;get().splice(d,1);rr();calc()})}
+function calc(){
+  var rep=Math.max(n('rep'),1),fixoTot=fixos.reduce(function(a,f){return a+(parseFloat(f[1])||0)},0),bb=base(),fpr=bb.rat?bb.fh*n('tmin')/60:fixoTot/rep;
+  $('ftot').textContent=brl(fixoTot);$('fpr').textContent=brl(fixoTot/rep);$('fh').textContent=brl(bb.fh)+' · '+Math.round(bb.cap)+' h/mês';$('ptot').textContent=brl(sm(pools));
+  var peca=n('peca')*(1+n('avr')/100),fr=$('dsc').value==='1'?0:n('frete');$('bd1').hidden=$('dsc').value!=='1';
+  var R=peca+sm(pools)/rep+fr;
+  var tI=ni()/100,fm=$('forma').value,tC=(fm==='m'||!pay[fm]?n('cart'):(parseFloat(pay[fm][1])||0))/100,tM=n('mkt')/100,tV=n('cv')/100,T=tI+tC+tM+tV;
+  var P,m;
+  if(mode===1){m=n('marg')/100;var d=1-T-m;P=rnd(d>0?(R+fpr)/d:NaN)}else{P=n('preco')}
+  var pe=(1-T)>0?(R+fpr)/(1-T):NaN;
+  var va=P*T,mc=P-va-R,luc=mc-fpr,lm=luc/P;
+  $('lbl').textContent=(mode===1?'Preço sugerido':'Preço informado')+($('nome').value?' · '+$('nome').value:'');
+  $('pf').textContent=brl(P);
+  var rows=[['Peça (com frete e avaria)',peca]].concat(pools.map(function(x){return[x[0],(parseFloat(x[1])||0)/rep]}),[['Delivery embutido no preço',fr],['Imposto',P*tI],['Taxa de cartão',P*tC],['Tráfego pago',P*tM],['Comissão de vendas',P*tV]]);
+  var h='';rows.forEach(function(r){if(r[1]>0)h+='<div class="row"><span>'+r[0]+'</span><span>'+brl(r[1])+'</span></div>'});
+  h+='<div class="row t"><span>Custos variáveis</span><span>'+brl(R+va)+'</span></div>';
+  h+='<div class="row t"><span>Margem de contribuição</span><span>'+brl(mc)+' ('+pct(mc/P)+')</span></div>';
+  h+='<div class="row"><span>Custo fixo por reparo</span><span>'+brl(fpr)+'</span></div>';
+  h+='<div class="row t"><span>Lucro líquido</span><span class="'+(luc<0?'bad':'ok')+'">'+brl(luc)+' ('+pct(lm)+')</span></div>';
+  h+='<div class="row"><span>Preço de equilíbrio (lucro zero)</span><span>'+brl(pe)+'</span></div>';
+  if($('dsc').value==='1'){var D=n('dcob'),C=n('frete'),sob=D-C-D*(tI+tC),mn=C/(1-tI-tC);h+='<div class="row t"><span>Delivery cobrado à parte</span><span class="'+(sob<0?'bad':'ok')+'">sobra '+brl(sob)+'</span></div><div class="row"><span>Cobrança mínima para o delivery se pagar</span><span>'+brl(mn)+'</span></div>'}
+  var pr='<div class="hint" style="margin-top:10px">'+(mode===1?'Preço sugerido':'Lucro no preço informado')+' por forma de pagamento</div>';pay.forEach(function(p){var T2=tI+(parseFloat(p[1])||0)/100+tM+tV,d2=1-T2-n('marg')/100,P2=mode===1?rnd(d2>0?(R+fpr)/d2:NaN):n('preco'),l2=P2*(1-T2)-R-fpr;pr+='<div class="row"><span>'+p[0]+' ('+p[1]+'%)</span><span>'+(mode===1?brl(P2):'<span class="'+(l2<0?'bad':'ok')+'">'+brl(l2)+'</span>')+'</span></div>'});h+=pr;
+  $('det').innerHTML=h;
+  var t,c='';
+  if(!isFinite(P)){t='As taxas e a margem somam 100% ou mais. Reduza a margem desejada.';c='bad'}
+  else if(luc<0){t='Prejuízo: este reparo não cobre o custo fixo. Cobre pelo menos '+brl(pe)+'.';c='bad'}
+  else if(lm<0.10){t='Lucro apertado, abaixo de 10%. Qualquer imprevisto vira prejuízo.';c='warn'}
+  else{t='Margem saudável. Lembre que o mix de serviços também conta no resultado global.';c='ok'}
+  $('msg').className='msg '+c;$('msg').textContent=t+($('dsc').value==='3'?' Atenção: sem cobrar o delivery você paga o frete do próprio bolso e perde margem.':'');
+  calcCat();calcBal();save();
+}
+function setMode(x){mode=x;$('m1').className=x===1?'on':'';$('m2').className=x===2?'on':'';$('bm').hidden=x!==1;$('bp').hidden=x!==2;calc()}
+function tab(x){for(var i=1;i<=5;i++){$('v'+i).hidden=x!==i;$('t'+i).className=x===i?'on':''}if(x===5)renderBal();try{window.scrollTo(0,0)}catch(e){}}
+function base(){var rep=Math.max(n('rep'),1),fx=fixos.reduce(function(a,f){return a+(parseFloat(f[1])||0)},0);var cap=Math.max(n('tec')*n('hsem')*n('sem')*n('prod')/100,1);return{rep:rep,fix:fx,fpr:fx/rep,cap:cap,fh:fx/cap,rat:$('rat').value==='t',pool:sm(pools)/rep,T:(ni()+n('cart')+n('mkt')+n('cv'))/100}}
+function esc(s){return String(s).replace(/"/g,'&quot;')}
+function renderCat(){var h='<table><tr><th>Serviço</th><th>Tipo de margem</th><th>Peça R$</th><th>Qtd/mês</th><th>Preço atual R$</th><th>Margem alvo %</th><th>Tempo (min)</th><th>Preço sugerido</th><th>Lucro no preço atual</th><th></th></tr>';cat.forEach(function(r,k){var o=['Alta','Média','Baixa'].map(function(t){return '<option'+(t===r[1]?' selected':'')+'>'+t+'</option>'}).join('');h+='<tr><td data-l="Serviço"><input data-c="'+k+'" data-f="0" value="'+esc(r[0])+'"></td><td data-l="Tipo"><select data-c="'+k+'" data-f="1">'+o+'</select></td>';for(var f=2;f<=6;f++)h+='<td data-l="'+['','','Peça R$','Qtd/mês','Preço atual R$','Margem alvo %','Tempo (min)'][f]+'"><input type="number" step="0.01" data-c="'+k+'" data-f="'+f+'" value="'+(r[f]==null?30:r[f])+'"></td>';h+='<td data-l="Preço sugerido" id="cs'+k+'"></td><td data-l="Lucro atual" id="cl'+k+'"></td><td><button data-cd="'+k+'" title="Remover">×</button></td></tr>'});$('cat').innerHTML=h+'</table>'}
+function calcCat(){var b=base();cat.forEach(function(r,k){var fx=b.rat?b.fh*(r[6]==null?30:r[6])/60:b.fpr,R=r[2]*(1+n('avr')/100)+b.pool,P=r[4],d=1-b.T-r[5]/100,s=rnd(d>0?(R+fx)/d:NaN),l=P*(1-b.T)-R-fx,a=$('cs'+k),e=$('cl'+k);if(!a)return;a.textContent=brl(s);e.textContent=brl(l)+' ('+pct(P?l/P:NaN)+')';e.className=l<0?'bad':'ok'});calcDre(b)}
+function calcDre(b){var fat=0,pc=0,q=0,hr=0,t={Alta:[0,0],'Média':[0,0],Baixa:[0,0]};cat.forEach(function(r){var f=r[3]*r[4],p=r[3]*r[2]*(1+n('avr')/100);fat+=f;pc+=p;q+=r[3];hr+=r[3]*(r[6]==null?30:r[6])/60;if(t[r[1]]){t[r[1]][0]+=f;t[r[1]][1]+=p}});
+var ps=sm(pools);
+var L=[['Faturamento',fat,1],['Peças',pc],['Imposto',fat*ni()/100],['Taxa de cartão',fat*n('cart')/100],['Tráfego pago',fat*n('mkt')/100],['Comissão de vendas',fat*n('cv')/100]].concat(pools.map(function(x){return[x[0],parseFloat(x[1])||0]}));
+var vt=L.slice(1).reduce(function(a,x){return a+x[1]},0),mc=fat-vt,luc=mc-b.fix,h='';
+L.forEach(function(x){h+='<div class="row'+(x[2]?' t':'')+'"><span>'+x[0]+'</span><span>'+brl(x[1])+' · '+pct(fat?x[1]/fat:NaN)+'</span></div>'});
+h+='<div class="row t"><span>Custos variáveis</span><span>'+brl(vt)+' · '+pct(fat?vt/fat:NaN)+'</span></div><div class="row t"><span>Margem de contribuição</span><span>'+brl(mc)+' · '+pct(fat?mc/fat:NaN)+'</span></div><div class="row"><span>Custos fixos</span><span>'+brl(b.fix)+' · '+pct(fat?b.fix/fat:NaN)+'</span></div><div class="row t"><span>Lucro líquido</span><span class="'+(luc<0?'bad':'ok')+'">'+brl(luc)+' · '+pct(fat?luc/fat:NaN)+'</span></div>';
+var cm=1-b.T-(fat?pc/fat:0),be=cm>0?(b.fix+ps)/cm:NaN;h+='<div class="row"><span>Faturamento de equilíbrio</span><span>'+brl(be)+'</span></div>';
+if($('reg').value==='m'&&fat*12>81000)h+='<div class="msg bad">Atenção: este faturamento daria '+brl(fat*12)+' por ano, acima do limite do MEI (R$ 81.000/ano, cerca de R$ 6.750/mês). Passando disso, você precisa migrar para ME no Simples, com imposto percentual.</div>';h+='<div class="hint">O catálogo ocupa '+Math.round(hr)+' h de bancada, '+pct(hr/b.cap)+' da capacidade ('+Math.round(b.cap)+' h/mês). Quanto menor, mais custo fixo fica sem ser coberto pelos preços.</div>';if(q!==b.rep)h+='<div class="hint">O catálogo soma '+q+' reparos/mês e as Configurações usam '+b.rep+'. O preço sugerido usa o valor das Configurações.</div>';
+h+='<div class="hint" style="margin-top:10px">Para onde vão os custos fixos</div>';fixos.slice().sort(function(u,v){return(+v[1]||0)-(+u[1]||0)}).forEach(function(f){h+='<div class="row"><span>'+f[0]+(f[2]?' · '+f[2]:'')+'</span><span>'+brl(+f[1]||0)+' · '+pct(b.fix?(+f[1]||0)/b.fix:NaN)+'</span></div>'});
+$('dre').innerHTML=h;
+var rp=n('srp')/100,rv=n('srv')/100,f2=fat*(1+rp)*(1+rv),l2=f2*(1-b.T)-pc*(1+rv)-ps-b.fix,den=fat*(1+rp)*(1-b.T)-pc,vv=den>0?(luc+ps+b.fix)/den:NaN;
+var mei=$('reg').value==='m',lm=n('lim')/12,tk=q?fat/q:0,mh='';
+if(!mei)mh='<div class="hint">Disponível só no regime MEI (altere em Ajustes).</div>';
+else{mh='<div class="row"><span>Limite por mês</span><span>'+brl(lm)+'</span></div><div class="row"><span>Faturamento do catálogo</span><span class="'+(fat>lm?'bad':'ok')+'">'+brl(fat)+' · '+pct(lm?fat/lm:NaN)+' do limite</span></div><div class="row"><span>Ticket médio</span><span>'+brl(tk)+'</span></div><div class="row t"><span>Reparos que cabem no limite</span><span>'+(tk?Math.floor(lm/tk):'—')+' / mês</span></div>';
+if(cm>0)mh+='<div class="row"><span>Lucro se faturar o limite</span><span class="'+(lm*cm-ps-b.fix<0?'bad':'ok')+'">'+brl(lm*cm-ps-b.fix)+'</span></div>';
+mh+=isFinite(be)?(be>lm?'<div class="msg bad">Seu faturamento de equilíbrio ('+brl(be)+') já passa do limite. Reduza custos fixos ou o pró-labore, ou aumente as margens, senão o MEI não comporta este negócio.</div>':'<div class="msg">Entre o equilíbrio e o limite há '+brl(lm-be)+' por mês de faturamento para gerar lucro.</div>'):''}
+$('meil').innerHTML=mh;
+$('sim').innerHTML='<div class="row"><span>Faturamento</span><span>'+brl(fat)+' → '+brl(f2)+'</span></div><div class="row"><span>Lucro líquido</span><span>'+brl(luc)+' → <b class="'+(l2<0?'bad':'ok')+'">'+brl(l2)+'</b></span></div><div class="row t"><span>Diferença no lucro</span><span class="'+(l2-luc<0?'bad':'ok')+'">'+brl(l2-luc)+'</span></div>'+(isFinite(vv)&&rp>0?'<div class="hint">Com esse reajuste você pode perder até '+pct(Math.max(0,1-vv))+' do volume e manter o mesmo lucro.</div>':'')+'<div class="hint">Considera que gastos rateados e custos fixos não mudam com o volume.</div>';
+var m='<table><tr><th>Tipo</th><th>Faturamento</th><th>% do total</th><th>Margem de contribuição*</th></tr>';['Alta','Média','Baixa'].forEach(function(k){var f=t[k][0],c=f*(1-b.T)-t[k][1];m+='<tr><td>'+k+'</td><td>'+brl(f)+'</td><td>'+pct(fat?f/fat:NaN)+'</td><td>'+brl(c)+' ('+pct(f?c/f:NaN)+')</td></tr>'});
+$('mix').innerHTML=m+'</table><div class="hint">*Depois de peça, imposto, cartão, tráfego e comissão de vendas, antes dos gastos rateados e dos fixos.</div>';
+var sb=fat?t.Baixa[0]/fat:0;$('mixm').textContent=sb>0.5?'Mais da metade do faturamento vem de serviços de baixa margem. Reforce os de alta margem (película, limpeza, backup) para equilibrar.':'Mix equilibrado: '+pct(sb)+' do faturamento vem de serviços de baixa margem.'}
+load();renderFix();renderPool();renderPay();renderCat();
+ids.forEach(function(i){$(i).addEventListener('input',calc)});
+$('m1').onclick=function(){setMode(1)};$('m2').onclick=function(){setMode(2)};
+[1,2,3,4,5].forEach(function(i){$('t'+i).onclick=function(){tab(i)}});
+$('addc').onclick=function(){cat.push(['Novo serviço','Média',0,0,0,15,30]);renderCat();calc()};
+$('v3').addEventListener('input',function(e){var k=e.target.dataset.c;if(k==null)return;var f=+e.target.dataset.f;cat[k][f]=f<2?e.target.value:(parseFloat(e.target.value)||0);calc()});
+$('v3').addEventListener('click',function(e){var d=e.target.dataset.cd;if(d==null)return;cat.splice(d,1);renderCat();calc()});
+$('addf').onclick=function(){fixos.push(['Novo custo',0,'']);renderFix();calc()};
+$('addp').onclick=function(){pools.push(['Novo gasto',0,'']);renderPool();calc()};
+$('addg').onclick=function(){pay.push(['Nova forma',0]);renderPay();calc()};
+wl('fxl',function(){return fixos},renderFix);wl('pl',function(){return pools},renderPool);wl('pg',function(){return pay},renderPay,renderForma);
+$('forma').addEventListener('input',function(){fsel=$('forma').value;calc()});
+$('bs').addEventListener('input',fillBal);['bp2','bm2','bf'].forEach(function(i){$(i).addEventListener('input',calcBal)});
+var soloOk=false;$('solo').onclick=function(){if(!soloOk){soloOk=true;$('solo').textContent='Toque de novo para confirmar';setTimeout(function(){soloOk=false;$('solo').textContent='Aplicar perfil'},5000);return}soloOk=false;$('solo').textContent='Aplicar perfil';fixos=[['Aluguel',1500,''],['Água',100,''],['Luz',300,''],['Internet',150,''],['Sistemas',200,''],['Contador',200,''],['Material de escritório',150,''],['DAS-MEI (guia mensal)',87.05,'Valor 2026 para comércio e serviços; confira o seu CNAE'],['Pró-labore (meu salário)',3600,'Ajuste para quanto você quer retirar por mês']];$('reg').value='m';pools=[['Insumos (elástico, álcool, pasta de solda, cola)',150,''],['Garantias (prejuízo médio)',300,''],['Embalagens e brindes',200,'']];$('cv').value=0;$('tec').value=1;$('prod').value=65;renderFix();renderPool();calc();$('solom').textContent='Perfil aplicado. Agora ajuste o pró-labore, o imposto e os valores ao seu caso.'};
+$('bkx').onclick=function(){save();try{$('bkt').value=localStorage.getItem('prec_v1')||'';$('bkm').textContent='Código gerado. Copie e guarde (por exemplo, mandando para você mesmo no WhatsApp).'}catch(e){$('bkm').textContent='Este navegador bloqueou o armazenamento.'}};
+$('bkc').onclick=function(){var t=$('bkt');t.select();try{navigator.clipboard.writeText(t.value).then(function(){$('bkm').textContent='Copiado.'},function(){document.execCommand('copy');$('bkm').textContent='Copiado.'})}catch(e){try{document.execCommand('copy');$('bkm').textContent='Copiado.'}catch(x){$('bkm').textContent='Selecione o texto e copie manualmente.'}}};
+$('bki').onclick=function(){try{var o=JSON.parse($('bkt').value);if(!o||!Array.isArray(o.fixos)||!Array.isArray(o.cat))throw 0;localStorage.setItem('prec_v1',$('bkt').value);load();renderFix();renderPool();renderPay();renderCat();setMode(mode);renderBal();$('bkm').textContent='Dados restaurados.'}catch(e){$('bkm').textContent='Código inválido. Cole o código completo gerado pelo backup.'}};
+setMode(mode);tab(5);
+</script>
+<script>
+try{if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}
+</script>
+</body>
+</html>
